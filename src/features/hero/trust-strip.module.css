@@ -1,0 +1,42 @@
+.strip {
+  position: relative;
+  padding-block: 21px;
+  border-block: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+.strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  color: var(--color-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+.strip li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.strip li svg {
+  flex: none;
+  color: var(--color-ink-2);
+}
+@media (max-width: 47.99rem) {
+  .strip ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Keeps the icon on the first line when a claim wraps. */
+  .strip li {
+    align-items: flex-start;
+    line-height: 18px;
+  }
+  .strip li svg {
+    margin-top: 1px;
+  }
+}
+/* The strip ends the hero, so the next section takes the whole gap above its heading. */
+.strip + :global(.fit-section) {
+  padding-top: var(--section-gap);
+}

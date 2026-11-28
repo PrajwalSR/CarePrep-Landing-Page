@@ -1,0 +1,25 @@
+.chip {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.chip[data-tone="alert"] {
+  background: var(--color-alert-bg);
+  color: var(--color-alert);
+}
+.chip[data-tone="warn"] {
+  background: var(--color-warn-bg);
+  color: var(--color-warn);
+}
+.chip[data-tone="ok"] {
+  background: var(--color-ok-bg);
+  color: var(--color-ok);
+}

@@ -1,0 +1,150 @@
+.block {
+  --grey: rgb(255 255 255 / 62%);
+  /* Spaced like a section: the white gap is measured to the block's outer edge. */
+  margin: var(--fit-top) 12px var(--fit-bottom);
+  padding-block: var(--spacing-section);
+  border-radius: var(--radius-photo);
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+.title {
+  color: var(--color-surface);
+}
+.lede {
+  max-width: 900px;
+  color: var(--grey);
+}
+.caption {
+  margin-bottom: 16px;
+  color: var(--grey);
+  font-size: 13px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-grid);
+}
+.cell {
+  display: flex;
+}
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 240px;
+  padding: 26px;
+  border-radius: var(--radius-card);
+  background: var(--color-ink-raised);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 7%);
+  transition:
+    transform var(--duration-hover) var(--ease-standard),
+    background-color var(--duration-hover) var(--ease-standard);
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.number {
+  color: var(--grey);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.bottom {
+  display: grid;
+  gap: 10px;
+}
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.titleRow h3 {
+  color: var(--color-surface);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.score {
+  flex: none;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.score[data-tone="high"] {
+  color: var(--color-monitor-green);
+}
+.score[data-tone="low"] {
+  color: var(--color-monitor-amber);
+}
+/* Two lines reserved so titles and bars line up across a row. */
+.text {
+  min-height: calc(2 * 1.55em);
+  color: var(--grey);
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    background: var(--color-ink-raised-hover);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 68.74rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 47.99rem) {
+  .block {
+    margin-inline: 8px;
+    padding-block: 72px;
+  }
+  .inner {
+    padding-inline: 20px;
+  }
+  /* "Feedback on how you think," fits the 56px-narrower content width on one line. */
+  .title {
+    --fit-line-em: 11.59;
+    --fit-line-gutters: 56px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    min-height: 0;
+  }
+  .text {
+    min-height: 0;
+  }
+}
+/* One screen on desktop: the block is the viewport minus a 12px inset and the grid fills it. */
+@media (min-width: 64rem) and (min-height: 640px) {
+  .block {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 24px);
+    padding-block: clamp(72px, 10svh, 88px) clamp(32px, 5svh, 48px);
+  }
+  .inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .grid {
+    flex: 1 1 auto;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    min-height: 0;
+    gap: 16px;
+  }
+}

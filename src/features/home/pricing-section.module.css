@@ -1,0 +1,38 @@
+.subRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.fullPricingLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-grid);
+  align-items: stretch;
+}
+.plans > * {
+  min-width: 0;
+}
+@media (max-width: 47.99rem) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+@media (min-width: 64rem) and (min-height: 640px) {
+  .plans .plan {
+    gap: 14px;
+    padding: 26px 28px;
+  }
+}

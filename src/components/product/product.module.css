@@ -1,0 +1,60 @@
+.bubble {
+  width: fit-content;
+  max-width: 86%;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.48;
+}
+.patient {
+  align-self: flex-start;
+  border-radius: var(--radius-bubble) var(--radius-bubble) var(--radius-bubble) var(--radius-bubble-tip);
+  background: var(--color-surface-2);
+}
+.student {
+  align-self: flex-end;
+  border-radius: var(--radius-bubble) var(--radius-bubble) var(--radius-bubble-tip) var(--radius-bubble);
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 2px;
+}
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-muted);
+  animation: typing 1.2s infinite;
+}
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@media (max-width: 24.99rem) {
+  .bubble {
+    max-width: 93%;
+    padding: 8px 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    animation: none;
+  }
+}

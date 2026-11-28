@@ -1,0 +1,74 @@
+.title {
+  max-width: 770px;
+  margin-bottom: 40px;
+}
+.table {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+}
+.table table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.table th,
+.table td {
+  padding: 17px 20px;
+  vertical-align: top;
+  text-align: start;
+  font-weight: 400;
+  border-bottom: 1px solid var(--color-line);
+}
+.table th {
+  font-weight: 500;
+}
+.table thead th {
+  background: var(--color-surface-2);
+  padding-block: 20px;
+}
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.cards {
+  display: none;
+}
+@media (max-width: 47.99rem) {
+  .title {
+    margin-bottom: 32px;
+  }
+  .table {
+    display: none;
+  }
+  .cards {
+    display: grid;
+    gap: var(--spacing-grid);
+  }
+  .cards > div {
+    padding: 22px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .cards dl {
+    margin-top: 12px;
+  }
+  .cards dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 12px;
+    padding-block: 12px;
+    border-top: 1px solid var(--color-line);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .cards dt {
+    font-weight: 500;
+  }
+  .cards dd {
+    color: var(--color-body);
+  }
+}
